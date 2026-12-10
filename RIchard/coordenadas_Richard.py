@@ -12,15 +12,20 @@ import os
 
 # Apertura de Siebel
 
-HERRAMIENTAS = (508, 117)
+# [2026-12-10 13:53:52] HERRAMIENTAS = (508, 117)
+HERRAMIENTAS = (509, 124)
 
-SIEBEL = (508, 207)
+# [2026-12-10 13:54:00] SIEBEL = (508, 207)
+SIEBEL = (635, 175)
 
-COORDENADA_1 = (1058, 691)  # Campo usuario
+# [2026-12-10 13:54:18] COORDENADA_1 = (1058, 691)
+COORDENADA_1 = (1056, 653)  # Campo usuario
 
-COORDENADA_2 = (1212, 690)  # Campo contraseña
+# [2026-12-10 13:54:25] COORDENADA_2 = (1212, 690)
+COORDENADA_2 = (1218, 655)  # Campo contraseña
 
-LOGIN = (1354, 680)
+# [2026-12-10 13:54:35] LOGIN = (1354, 680)
+LOGIN = (1333, 653)
 
 # Navegación
 
