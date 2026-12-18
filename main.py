@@ -1,4 +1,5 @@
 
+import importlib
 import os
 import sys
 import time
@@ -7,9 +8,41 @@ from datetime import datetime
 from openpyxl import Workbook, load_workbook
 
 import config
-from modules.coordenadas import obtener_export_siebel
 from modules.rellenar_bo import rellenar_bo
 
+
+COORDENADAS_DISPONIBLES = {
+    "leonardo": "modules.coordenadas",
+    "richard": "modules.coordenadas_Richard",
+    "maria": "modules.coordenadas_Maria",
+    "daniel": "modules.coordenadas_Daniel",
+}
+
+
+def seleccionar_modulo_coordenadas():
+    """Solicita el equipo y carga un módulo de coordenadas utilizable."""
+    while True:
+        print("\n¿Qué computadora utilizará el RPA?")
+        print("Opciones: Leonardo, Richard, Maria, Daniel")
+        seleccion = input("Computadora: ").strip().casefold()
+        nombre_modulo = COORDENADAS_DISPONIBLES.get(seleccion)
+
+        if nombre_modulo is None:
+            print("Nombre incorrecto. Intente nuevamente.")
+            continue
+
+        try:
+            modulo = importlib.import_module(nombre_modulo)
+        except (ImportError, ModuleNotFoundError) as error:
+            print(f"No se pudo cargar el módulo de coordenadas de {seleccion.title()}: {error}")
+            continue
+
+        if not callable(getattr(modulo, "obtener_export_siebel", None)):
+            print(f"El módulo de {seleccion.title()} no contiene obtener_export_siebel. Intente nuevamente.")
+            continue
+
+        print(f"Coordenadas seleccionadas: {seleccion.title()}")
+        return modulo
 
 # ============================================================
 # OBTENER ACTIVIDADES PENDIENTES DEL BO
@@ -161,6 +194,8 @@ def validar_export_siebel(ruta_siebel):
 
 def main():
 
+    modulo_coordenadas = seleccionar_modulo_coordenadas()
+
     print("=" * 60)
     print("RPA RELLENADO BO")
     print("EXTRACCIÓN AUTOMÁTICA DESDE SIEBEL")
@@ -225,7 +260,7 @@ def main():
     print("=" * 60)
 
     print("\n[3/6] Iniciando extraccion desde Siebel...", flush=True)
-    obtener_export_siebel(codigo_or, ruta_siebel)
+    modulo_coordenadas.obtener_export_siebel(codigo_or, ruta_siebel)
 
     # --------------------------------------------------------
     # 6. VALIDAR EXPORT NUEVO
