@@ -110,7 +110,7 @@ def navegar_consulta():
     print("Navegando al módulo de consulta...")
 
     pyautogui.click(*FACTURAS)
-    time.sleep(5)
+    time.sleep(7)
 
     pyautogui.click(*CONSULTA_ACTIVIDADES_ARGENTINAS)
     time.sleep(5)
