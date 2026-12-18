@@ -1,8 +1,8 @@
 # No subir archivos Excel de trabajo
-archivos/*.xlsx
+#archivos/*.xlsx
 
 # No subir archivos generados
-outputs/*
+#outputs/*
 
 # No subir registros
 logs/*
